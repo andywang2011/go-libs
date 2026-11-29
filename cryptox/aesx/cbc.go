@@ -2,7 +2,7 @@
 // and AES-CBC with an explicit IV (legacy only).
 //
 // Deprecated: prefer github.com/andywang2011/go-crypto/aesgcm for GCM.
-// CBC remains here (not exported from go-crypto public API — 待确认) because CBC
+// CBC remains here (not exported from go-crypto public API — pending confirmation) because CBC
 // offers no integrity protection; do not use for new code.
 //
 // ECB mode and CBC with the key reused as the IV are intentionally not provided.
