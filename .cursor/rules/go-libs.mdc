@@ -1,0 +1,14 @@
+---
+description: go-libs 工具集合修改约定（纯函数、加密红线）
+globs:
+  - "go-libs/**/*"
+---
+
+# go-libs
+
+事实源 [CLAUDE.md](../../CLAUDE.md)；通用规范 [docs/GO_LIBS.md](../../../docs/GO_LIBS.md)。
+
+- 子包：hash / encrypt / cryptox / random / timex / types / jsonmap / reflectx；纯函数无状态，不放网络客户端。
+- 加密红线：新 API 仅 AES-GCM、crypto/rand、SHA-256+、OpenPGP 签名校验；禁用原语（ECB/DES/CBC-key-as-IV/MD5 完整性/math/rand）不得导出。
+- 导出签名/行为变更 = 破坏性 → CHANGELOG + major；timex 序列化格式是契约。
+- 多子包库：API 写各子包 doc.go；提醒打 tag；不碰应用侧 go.mod。
