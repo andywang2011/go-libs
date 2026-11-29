@@ -3,10 +3,12 @@
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-11-29
+
 ### Changed
 
 - `encrypt`, `cryptox/pgp`, and `cryptox/aesx` GCM helpers are deprecated forwards to `go-crypto`.
-- Removed the temporary `replace => ../go-crypto` after pinning the published `github.com/andywang2011/go-crypto@v0.1.0`.
+- Removed the temporary `replace => ../go-crypto` after pinning the published `github.com/andywang2011/go-crypto@v0.2.0`.
 - `cryptox/aesx` CBC and `cryptox/rsax` remain local (Deprecated comments).
 
 
