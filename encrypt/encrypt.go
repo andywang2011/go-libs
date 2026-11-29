@@ -1,71 +1,39 @@
 // Package encrypt provides a DI-friendly AES-256-GCM string encryption service.
+//
+// Deprecated: use github.com/andywang2011/go-crypto/encrypt.
 package encrypt
 
 import (
-	"errors"
-
-	"github.com/andywang2011/go-libs/cryptox/aesx"
+	gocryptencrypt "github.com/andywang2011/go-crypto/encrypt"
 )
 
 // KeySize is the required key length in bytes (AES-256).
-const KeySize = 32
+const KeySize = gocryptencrypt.KeySize
 
 // ErrInvalidKeySize is returned when EncryptConfig.Key is not exactly KeySize bytes.
-var ErrInvalidKeySize = errors.New("encrypt: key must be 32 bytes (AES-256)")
+var ErrInvalidKeySize = gocryptencrypt.ErrInvalidKeySize
 
 // EncryptConfig holds AES-256-GCM encryption settings.
-type EncryptConfig struct {
-	// Key is the raw AES-256 key; it must be exactly 32 bytes.
-	Key string
-}
+//
+// Deprecated: use github.com/andywang2011/go-crypto/encrypt.Config.
+type EncryptConfig = gocryptencrypt.Config
 
 // EncryptService performs AES-256-GCM encrypt/decrypt with an injected key.
 // Ciphertext strings are base64(nonce || ciphertext || tag).
-type EncryptService struct {
-	Key string
-}
+//
+// Deprecated: use github.com/andywang2011/go-crypto/encrypt.Service.
+type EncryptService = gocryptencrypt.Service
 
 // NewEncryptService copies the key from an existing service.
+//
+// Deprecated: use github.com/andywang2011/go-crypto/encrypt.New.
 func NewEncryptService(e *EncryptService) *EncryptService {
-	return &EncryptService{Key: e.Key}
+	return gocryptencrypt.New(e)
 }
 
 // NewEncryptServiceFromConfig constructs a service from config (Wire / tests).
-// It returns ErrInvalidKeySize when the key is not 32 bytes.
+//
+// Deprecated: use github.com/andywang2011/go-crypto/encrypt.NewFromConfig.
 func NewEncryptServiceFromConfig(cfg EncryptConfig) (*EncryptService, error) {
-	if len(cfg.Key) != KeySize {
-		return nil, ErrInvalidKeySize
-	}
-	return &EncryptService{Key: cfg.Key}, nil
-}
-
-func (e *EncryptService) key() ([]byte, error) {
-	if len(e.Key) != KeySize {
-		return nil, ErrInvalidKeySize
-	}
-	return []byte(e.Key), nil
-}
-
-// Encrypt returns base64(nonce || ciphertext || tag); empty input yields empty output.
-func (e *EncryptService) Encrypt(plainText string) (string, error) {
-	if len(plainText) == 0 {
-		return "", nil
-	}
-	key, err := e.key()
-	if err != nil {
-		return "", err
-	}
-	return aesx.GCMEncryptString(key, plainText)
-}
-
-// Decrypt reverses Encrypt and verifies authenticity; empty input yields empty output.
-func (e *EncryptService) Decrypt(cipherText string) (string, error) {
-	if len(cipherText) == 0 {
-		return "", nil
-	}
-	key, err := e.key()
-	if err != nil {
-		return "", err
-	}
-	return aesx.GCMDecryptString(key, cipherText)
+	return gocryptencrypt.NewFromConfig(cfg)
 }
