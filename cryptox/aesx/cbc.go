@@ -2,8 +2,9 @@
 // and AES-CBC with an explicit IV (legacy only).
 //
 // Deprecated: prefer github.com/andywang2011/go-crypto/aesgcm for GCM.
-// CBC remains here (not exported from go-crypto public API — pending confirmation) because CBC
-// offers no integrity protection; do not use for new code.
+// CBC remains here (not exported from go-crypto public API) because CBC
+// offers no integrity protection; do not use for new code. CBC removal is planned;
+// migrate to go-crypto.
 //
 // ECB mode and CBC with the key reused as the IV are intentionally not provided.
 package aesx
@@ -23,6 +24,9 @@ var ErrInvalidCiphertext = errors.New("aesx: invalid ciphertext length")
 
 // CBCDecryptWithIV decrypts base64 ciphertext using base64-encoded iv and key.
 // It returns an error if the padding is invalid.
+//
+// Deprecated: AES-CBC has no integrity protection; migrate to github.com/andywang2011/go-crypto/aesgcm.
+// CBC removal from go-libs is planned.
 func CBCDecryptWithIV(iv, key, cipherText string) (string, error) {
 	ivByt, err := base64.StdEncoding.DecodeString(iv)
 	if err != nil {
@@ -57,6 +61,9 @@ func CBCDecryptWithIV(iv, key, cipherText string) (string, error) {
 }
 
 // CBCEncryptWithIV encrypts plainText using base64-encoded iv and key and returns base64 ciphertext.
+//
+// Deprecated: AES-CBC has no integrity protection; migrate to github.com/andywang2011/go-crypto/aesgcm.
+// CBC removal from go-libs is planned.
 func CBCEncryptWithIV(iv, key, plainText string) (string, error) {
 	ivByt, err := base64.StdEncoding.DecodeString(iv)
 	if err != nil {
