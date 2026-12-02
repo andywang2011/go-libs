@@ -3,6 +3,10 @@
 
 ## [Unreleased]
 
+### Deprecated
+
+- The crypto forwards (`encrypt`, `cryptox/pgp`, `cryptox/aesx` GCM helpers) stay for one more minor (S-084). They are scheduled for removal in v0.3.0 (breaking, minor bump); no earlier than 2027-03-01. Migrate to `github.com/andywang2011/go-crypto`. `go-crypto` no longer depends on `go-libs`, so the module graph is acyclic: `go-crypto` -> `go-libs` (transitional forwards).
+
 ## [0.2.3] - 2026-11-30
 
 ### Deprecated
