@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/ProtonMail/go-crypto v1.5.2
-	github.com/andywang2011/go-crypto v0.2.0
+	github.com/andywang2011/go-crypto v0.2.1
 	gorm.io/gorm v1.31.2
 )
 
