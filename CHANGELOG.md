@@ -3,6 +3,8 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-11
+
 ### Removed (breaking)
 
 - `cryptox/aesx` (AES-CBC without integrity). Use `go-crypto/aesgcm` (P2 B1).
