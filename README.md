@@ -5,7 +5,7 @@ Shared internal helpers used across go-* libraries and application modules.
 ## Install
 
 ```bash
-go get github.com/andywang2011/go-libs@v0.1.0
+go get github.com/andywang2011/go-libs@latest
 ```
 
 ## Quick start
