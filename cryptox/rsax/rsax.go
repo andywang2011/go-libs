@@ -9,6 +9,7 @@ import (
 	"encoding/base64"
 	"encoding/pem"
 	"errors"
+	"fmt"
 	"hash"
 	"strings"
 )
@@ -75,7 +76,11 @@ func ParsePKCS8PrivateKey(key string) (*rsa.PrivateKey, error) {
 	if err != nil {
 		return nil, err
 	}
-	return prikey.(*rsa.PrivateKey), err
+	rsaKey, ok := prikey.(*rsa.PrivateKey)
+	if !ok {
+		return nil, fmt.Errorf("rsax: not an RSA private key: %T", prikey)
+	}
+	return rsaKey, nil
 }
 
 func ParsePKCS8PublicKey(key string) (*rsa.PublicKey, error) {

@@ -3,6 +3,20 @@
 
 ## [Unreleased]
 
+### Removed (breaking)
+
+- `cryptox/aesx` (AES-CBC without integrity). Use `go-crypto/aesgcm` (P2 B1).
+- The GORM dependency. `JSONMap` keeps `Scan`/`Value`; `GormDataType` now returns `json`, and `GormDBDataType` is gone, so PostgreSQL columns need `gorm:"type:jsonb"` for jsonb (P2 B37).
+
+### Removed
+
+- S-084: **breaking** — the crypto forwards `encrypt`, `cryptox/pgp` and the `cryptox/aesx` GCM helpers are removed now (this replaces the earlier "no earlier than 2027-03-01" plan). Import `github.com/andywang2011/go-crypto` (`encrypt`, `pgp`, `aesgcm`); formats are unchanged. `go-libs` no longer depends on `go-crypto`.
+
+### Fixed
+
+- `rsax.ParsePKCS8PrivateKey` returns an error for a non-RSA key instead of panicking (SEC-009).
+- **Breaking:** `timex.JSONTime` parses and formats as UTC instead of the host timezone (I18-003).
+
 ## [0.2.3] - 2026-11-30
 
 ### Deprecated

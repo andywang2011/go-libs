@@ -10,7 +10,7 @@ import (
 )
 
 func TestJSONTimeMarshalUnmarshal(t *testing.T) {
-	src := time.Date(2024, 6, 15, 10, 30, 45, 0, time.Local)
+	src := time.Date(2024, 6, 15, 10, 30, 45, 0, time.UTC)
 	jt := timex.JSONTime(src)
 
 	b, err := json.Marshal(jt)

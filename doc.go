@@ -6,10 +6,9 @@
 //   - Prefer dedicated go-* SDK modules for network clients and IO boundaries.
 //   - ConfigDefault: N/A — pure helper packages with no shared Config struct.
 //
-// Crypto policy: only authenticated or modern primitives are exposed. AES-GCM
-// (cryptox/aesx, encrypt), SHA-256/HMAC (hash), CSPRNG-backed tokens (random),
-// and signed OpenPGP (cryptox/pgp). ECB, DES, MD5, and math/rand-based token
-// helpers were removed.
+// Crypto policy: this module keeps SHA-256/HMAC (hash) and CSPRNG-backed tokens
+// (random). Encryption and OpenPGP live in github.com/andywang2011/go-crypto.
+// ECB, DES, MD5, and math/rand-based token helpers were removed.
 //
 // This module intentionally stays minimal. Prefer dedicated go-* packages for
 // production-ready clients (redis, mongo, httplib, etc.) rather than growing
