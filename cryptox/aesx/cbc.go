@@ -1,10 +1,7 @@
-// Package aesx provides AES helpers: AES-GCM (preferred; forwarded to go-crypto/aesgcm)
-// and AES-CBC with an explicit IV (legacy only).
+// Package aesx provides AES-CBC with an explicit IV, for legacy data only.
 //
-// Deprecated: prefer github.com/andywang2011/go-crypto/aesgcm for GCM.
-// CBC remains here (not exported from go-crypto public API) because CBC
-// offers no integrity protection; do not use for new code. CBC removal is planned;
-// migrate to go-crypto.
+// Deprecated: use github.com/andywang2011/go-crypto/aesgcm. CBC offers no
+// integrity protection; do not use it for new code. Removal is planned.
 //
 // ECB mode and CBC with the key reused as the IV are intentionally not provided.
 package aesx

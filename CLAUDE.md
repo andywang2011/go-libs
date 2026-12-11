@@ -20,7 +20,7 @@ go doc ./hash   # 按子包查
 | 子包 | 能力 | 红线 |
 |---|---|---|
 | `hash` | SHA-256 / HMAC-SHA256 | 禁加 MD5/SHA1 对外 API（完整性用途） |
-| `encrypt` / `cryptox` | AES-256-GCM、OpenPGP（ProtonMail，带签名校验） | 禁 ECB/DES/3DES/CBC-key-as-IV 新公开 API |
+| `cryptox` | 仅遗留 AES-CBC 与 RSA；新代码用 go-crypto | 禁 ECB/DES/3DES/CBC-key-as-IV 新公开 API |
 | `random` | CSPRNG token / UUID | 必须 `crypto/rand`；返回 error（不 panic） |
 | `timex` | JSON 友好时间类型 | 序列化格式是契约 |
 | `types` / `jsonmap` / `reflectx` | 集合 / map / 反射辅助 | 纯函数，无状态 |

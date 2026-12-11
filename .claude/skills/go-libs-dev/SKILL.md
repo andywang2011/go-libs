@@ -1,7 +1,7 @@
 ---
 name: go-libs-dev
 description: >-
-  Modify, extend, or add utilities to the go-libs toolkit (hash, encrypt,
+  Modify, extend, or add utilities to the go-libs toolkit (hash,
   cryptox, random, timex, types, jsonmap, reflectx). Use when the user asks to
   change go-libs itself — add a helper, fix crypto/random behavior — or a defect
   is found. Not for app-side helper code or new standalone libraries.
