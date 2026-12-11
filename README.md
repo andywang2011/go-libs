@@ -17,12 +17,11 @@ fmt.Println(digest)
 
 ## Examples
 
-- `cryptox/aesx` — AES-CBC with explicit IV (legacy data only)
 - `cryptox/rsax` — RSA PKCS#1 / PKCS#8
 - `random` — CSPRNG helpers (`UUID`, `UUIDWithLen`, `MustToken`, `NumCode`)
 - `types` — generic `Set` and slice/map utilities
 - `timex` — JSON/database time type
-- `jsonmap` — GORM JSON map column type
+- `jsonmap` — JSON map column type (database/sql; usable with GORM)
 - `reflectx` — struct-to-map reflection (honours `json:"name,omitempty"`)
 - `hash` — SHA-256 and HMAC-SHA256
 

@@ -5,14 +5,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-
-	"gorm.io/gorm"
-	"gorm.io/gorm/schema"
-)
-
-const (
-	gormTypeJSON  = "JSON"
-	gormTypeJSONB = "JSONB"
 )
 
 type JSONMap map[string]interface{}
@@ -56,18 +48,9 @@ func (m *JSONMap) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// GormDataType makes GORM migrations use the database's JSON column type without
+// this package depending on GORM. PostgreSQL users who want jsonb set
+// `gorm:"type:jsonb"` on the field.
 func (m JSONMap) GormDataType() string {
-	return "jsonmap"
-}
-
-func (JSONMap) GormDBDataType(db *gorm.DB, field *schema.Field) string {
-	switch db.Dialector.Name() {
-	case "sqlite":
-		return gormTypeJSON
-	case "mysql":
-		return gormTypeJSON
-	case "postgres":
-		return gormTypeJSONB
-	}
-	return ""
+	return "json"
 }
