@@ -3,6 +3,21 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-12
+
+### Added
+
+- `errgroup` subpackage, merged from the standalone go-errgroup repository (now deprecated). Import path: `github.com/andywang2011/go-libs/errgroup`.
+
+### Removed (BREAKING)
+
+- `libs.Doc()` (it only returned a placeholder string).
+- `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md` and the nested `examples/sha256` module.
+
+### Changed
+
+- `review_p2_test.go` renamed `dependency_policy_test.go`; the obsolete S-084 "forwards removed" test is gone.
+
 ### Changed
 
 - The `go` directive is now 1.27.5 (fixes GO-2026-7038 and GO-2026-7052 in the standard library).

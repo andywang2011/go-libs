@@ -1,4 +1,4 @@
-// Package libs is reserved for shared internal helpers used across go-* modules.
+// Package libs documents the go-libs module: small shared helpers used across go-* modules.
 //
 // Design constraints:
 //   - Pure helpers only: no viper, no log.Fatal, no process lifecycle.
@@ -10,12 +10,10 @@
 // (random). Encryption and OpenPGP live in github.com/andywang2011/go-crypto.
 // ECB, DES, MD5, and math/rand-based token helpers were removed.
 //
-// This module intentionally stays minimal. Prefer dedicated go-* packages for
-// production-ready clients (redis, mongo, httplib, etc.) rather than growing
-// this umbrella module.
+// Packages: errgroup (errgroup with panic recovery and an optional worker pool),
+// hash, jsonmap, random, reflectx, timex, types and cryptox/rsax.
+//
+// This module intentionally stays minimal and standard-library only. Prefer
+// dedicated go-* packages for clients (redis, mongo, httplib, etc.) rather than
+// growing this umbrella module.
 package libs
-
-// Doc returns a short package description for tests and documentation.
-func Doc() string {
-	return "go-libs reserved module"
-}
