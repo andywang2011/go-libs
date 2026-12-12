@@ -1,3 +1,4 @@
+// Package timex provides JSONTime, a UTC timestamp with a fixed "2006-01-02 15:04:05" JSON and SQL representation.
 package timex
 
 import (
@@ -12,29 +13,36 @@ import (
 type JSONTime time.Time
 
 const (
+	// DateTimeLayout is the JSON layout of JSONTime.
 	DateTimeLayout = "2006-01-02 15:04:05"
-	DateLayout     = "2006-01-02"
+	// DateLayout is a date-only layout.
+	DateLayout = "2006-01-02"
 )
 
+// MarshalJSON implements json.Marshaler using DateTimeLayout in UTC.
 func (t JSONTime) MarshalJSON() ([]byte, error) {
 	stamp := fmt.Sprintf("%q", time.Time(t).UTC().Format(DateTimeLayout))
 	return []byte(stamp), nil
 }
 
+// UnmarshalJSON implements json.Unmarshaler; the value is parsed as UTC.
 func (t *JSONTime) UnmarshalJSON(data []byte) error {
 	now, err := time.ParseInLocation(`"`+DateTimeLayout+`"`, string(data), time.UTC)
 	*t = JSONTime(now)
 	return err
 }
 
+// String formats the time with DateTimeLayout in UTC.
 func (t JSONTime) String() string {
 	return time.Time(t).UTC().Format(DateTimeLayout)
 }
 
+// Value implements driver.Valuer.
 func (t JSONTime) Value() (driver.Value, error) {
 	return time.Time(t), nil
 }
 
+// Scan implements sql.Scanner for time.Time column values.
 func (t *JSONTime) Scan(v interface{}) error {
 	switch vt := v.(type) {
 	case time.Time:

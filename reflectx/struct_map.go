@@ -19,7 +19,7 @@ func Struct2Map(obj any) (map[string]any, error) {
 		return nil, ErrNotStruct
 	}
 	v := reflect.ValueOf(obj)
-	for v.Kind() == reflect.Ptr {
+	for v.Kind() == reflect.Pointer {
 		if v.IsNil() {
 			return nil, ErrNotStruct
 		}

@@ -2,8 +2,9 @@ package rsax_test
 
 import (
 	"crypto"
-	"github.com/andywang2011/go-libs/cryptox/rsax"
 	"testing"
+
+	"github.com/andywang2011/go-libs/cryptox/rsax"
 )
 
 const (

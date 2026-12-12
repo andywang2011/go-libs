@@ -1,3 +1,4 @@
+// Package jsonmap provides JSONMap, a map[string]any that is stored as a JSON column and (un)marshals as a JSON object.
 package jsonmap
 
 import (
@@ -7,8 +8,10 @@ import (
 	"fmt"
 )
 
+// JSONMap is a JSON object that implements driver.Valuer and sql.Scanner.
 type JSONMap map[string]interface{}
 
+// Value implements driver.Valuer; a nil map is stored as NULL.
 func (m JSONMap) Value() (driver.Value, error) {
 	if m == nil {
 		return nil, nil
@@ -17,6 +20,7 @@ func (m JSONMap) Value() (driver.Value, error) {
 	return string(ba), err
 }
 
+// Scan implements sql.Scanner for []byte and string column values.
 func (m *JSONMap) Scan(val interface{}) error {
 	var ba []byte
 	switch v := val.(type) {
@@ -33,6 +37,7 @@ func (m *JSONMap) Scan(val interface{}) error {
 	return err
 }
 
+// MarshalJSON implements json.Marshaler.
 func (m JSONMap) MarshalJSON() ([]byte, error) {
 	if m == nil {
 		return []byte("null"), nil
@@ -41,6 +46,7 @@ func (m JSONMap) MarshalJSON() ([]byte, error) {
 	return json.Marshal(t)
 }
 
+// UnmarshalJSON implements json.Unmarshaler.
 func (m *JSONMap) UnmarshalJSON(b []byte) error {
 	t := map[string]interface{}{}
 	err := json.Unmarshal(b, &t)
