@@ -3,6 +3,10 @@
 
 ## [Unreleased]
 
+### Deprecated
+
+- `errgroup` subpackage: use `golang.org/x/sync/errgroup`. It is a maintained fork with two additions (panic recovery, worker pool) and will be removed in the next major version.
+
 ## [0.4.0] - 2026-12-12
 
 ### Added

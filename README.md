@@ -18,7 +18,7 @@ fmt.Println(digest)
 ## Examples
 
 - `cryptox/rsax` — RSA PKCS#1 / PKCS#8
-- `errgroup` — errgroup with panic recovery and an optional worker pool (adapted from golang.org/x/sync, BSD-3-Clause; see `errgroup/LICENSE`)
+- `errgroup` (deprecated, use `golang.org/x/sync/errgroup`) — errgroup with panic recovery and an optional worker pool (adapted from golang.org/x/sync, BSD-3-Clause; see `errgroup/LICENSE`)
 - `random` — CSPRNG helpers (`UUID`, `UUIDWithLen`, `MustToken`, `NumCode`)
 - `types` — generic `Set` and slice/map utilities
 - `timex` — JSON/database time type

@@ -1,5 +1,9 @@
 // Package errgroup extends golang.org/x/sync/errgroup with panic recovery and an optional worker pool.
 //
+// Deprecated: use golang.org/x/sync/errgroup, which is actively maintained. This
+// package only adds panic recovery and a worker pool; recover panics in the
+// goroutine body if you need that. It will be removed in the next major version.
+//
 // Design constraints:
 //   - No viper, no global singletons, and no log.Fatal inside the library.
 //   - ConfigDefault: N/A — utility concurrency helper with no configuration struct.
