@@ -14,6 +14,12 @@ func EncryptWithOAEP(src, label []byte, key *rsa.PublicKey, h hash.Hash) (string
 	if err := checkPublic(key, true); err != nil {
 		return "", err
 	}
+	if h == nil {
+		return "", errors.New("rsax: nil hash")
+	}
+	if len(src) > MaxOAEPBytes {
+		return "", ErrTooLarge
+	}
 	chunk := key.Size() - 2*h.Size() - 2
 	if chunk <= 0 {
 		return "", errors.New("hash size is too long for this key size")
@@ -41,11 +47,20 @@ func DecryptWithOAEP(s string, label []byte, key *rsa.PrivateKey, h hash.Hash) (
 	if err := checkPrivate(key, false); err != nil {
 		return nil, err
 	}
+	if h == nil {
+		return nil, errors.New("rsax: nil hash")
+	}
+	if base64.StdEncoding.DecodedLen(len(s)) > MaxOAEPBytes*2 {
+		return nil, ErrTooLarge
+	}
 	src, err := base64.StdEncoding.DecodeString(s)
 	if err != nil {
 		return nil, err
 	}
 	chunk := key.Size()
+	if len(src)%chunk != 0 {
+		return nil, errors.New("rsax: ciphertext length is not a multiple of the key size") // fail before any private-key operation
+	}
 	end := len(src)
 	buf := bytes.NewBuffer(nil)
 	l := 0

@@ -56,8 +56,22 @@ func (t *JSONTime) Scan(v interface{}) error {
 		*t = JSONTime{}
 	case time.Time:
 		*t = JSONTime(vt)
+	case []byte: // MySQL without parseTime=true
+		return t.scanText(string(vt))
+	case string:
+		return t.scanText(vt)
 	default:
 		return errors.New("unsupported Scan type")
 	}
+	return nil
+}
+
+// scanText parses a "2006-01-02 15:04:05" column value as UTC.
+func (t *JSONTime) scanText(s string) error {
+	parsed, err := time.ParseInLocation(DateTimeLayout, s, time.UTC)
+	if err != nil {
+		return fmt.Errorf("timex: cannot scan %q: %w", s, err)
+	}
+	*t = JSONTime(parsed)
 	return nil
 }

@@ -23,3 +23,19 @@ func TestJSONTimeWireFormatIsUTC(t *testing.T) {
 		t.Fatalf("marshal = %s %v", b, err)
 	}
 }
+
+func TestJSONTimeScanTextColumns(t *testing.T) {
+	for _, in := range []any{"2024-05-06 07:08:09", []byte("2024-05-06 07:08:09")} {
+		var jt timex.JSONTime
+		if err := jt.Scan(in); err != nil {
+			t.Fatalf("%T: %v", in, err)
+		}
+		if jt.String() != "2024-05-06 07:08:09" {
+			t.Fatalf("%T: %s", in, jt)
+		}
+	}
+	var jt timex.JSONTime
+	if err := jt.Scan("garbage"); err == nil {
+		t.Fatal("garbage accepted")
+	}
+}

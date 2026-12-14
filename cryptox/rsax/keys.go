@@ -15,11 +15,20 @@ import (
 // shorter keys so data from older partners can be read.
 const MinKeyBits = 2048
 
+// MaxOAEPBytes bounds the plaintext or ciphertext of one OAEP call. Every chunk
+// costs an RSA private-key operation, so unbounded input is a CPU-exhaustion
+// vector when the data comes from outside.
+const MaxOAEPBytes = 1 << 20
+
 var (
 	// ErrInvalidKey is returned for a nil key.
 	ErrInvalidKey = errors.New("rsax: invalid key")
 	// ErrWeakKey is returned when a key to sign or encrypt with is shorter than MinKeyBits.
 	ErrWeakKey = errors.New("rsax: RSA key too short")
+	// ErrWeakHash is returned when a signature hash is weaker than SHA-256 (MD5, SHA-1, SHA-224, or none).
+	ErrWeakHash = errors.New("rsax: hash weaker than SHA-256")
+	// ErrTooLarge is returned when the data to encrypt or decrypt exceeds MaxOAEPBytes.
+	ErrTooLarge = errors.New("rsax: input too large")
 	// ErrHashUnavailable is returned when the crypto.Hash is not linked into the binary.
 	ErrHashUnavailable = errors.New("rsax: hash function unavailable")
 )

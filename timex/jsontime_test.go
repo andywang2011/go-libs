@@ -71,7 +71,7 @@ func TestJSONTimeValueAndScan(t *testing.T) {
 
 func TestJSONTimeScanUnsupported(t *testing.T) {
 	var jt timex.JSONTime
-	err := jt.Scan("2024-01-01")
+	err := jt.Scan(12345)
 	if err == nil {
 		t.Fatal("expected error")
 	}

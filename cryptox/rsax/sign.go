@@ -7,7 +7,22 @@ import (
 	"encoding/base64"
 )
 
+// strongHash lists the hashes accepted for signing and verification. MD5, SHA-1
+// and SHA-224 are refused on both sides so a forged-collision or downgrade
+// attempt cannot ride on a caller-supplied crypto.Hash.
+func strongHash(h crypto.Hash) bool {
+	switch h {
+	case crypto.SHA256, crypto.SHA384, crypto.SHA512, crypto.SHA512_256,
+		crypto.SHA3_256, crypto.SHA3_384, crypto.SHA3_512:
+		return true
+	}
+	return false
+}
+
 func digest(data []byte, h crypto.Hash) ([]byte, error) {
+	if !strongHash(h) {
+		return nil, ErrWeakHash
+	}
 	if !h.Available() {
 		return nil, ErrHashUnavailable
 	}

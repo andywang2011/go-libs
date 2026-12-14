@@ -3,6 +3,15 @@
 
 ## [Unreleased]
 
+### Security
+
+- `rsax`: signing and verification accept only SHA-256, SHA-384, SHA-512, SHA-512/256 and SHA-3 (`ErrWeakHash` for MD5, SHA-1, SHA-224, none). **Behaviour change** for callers that passed `crypto.SHA1`.
+- `rsax`: `EncryptWithOAEP` / `DecryptWithOAEP` refuse input above `MaxOAEPBytes` (1 MiB, `ErrTooLarge`), a nil hash, and ciphertext that is not a whole number of RSA blocks, before any private-key operation (CPU-exhaustion guard).
+
+### Fixed
+
+- `timex.JSONTime.Scan` accepts `string` and `[]byte` columns (MySQL without `parseTime=true`) as UTC.
+
 ### Fixed
 
 - `jsonmap.JSONMap.Scan` and `timex.JSONTime.Scan` return an empty value for a NULL column instead of an error; reading any nullable column failed before.

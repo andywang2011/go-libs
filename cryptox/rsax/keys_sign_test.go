@@ -39,7 +39,7 @@ func TestNilAndWeakKeysAndUnavailableHash(t *testing.T) {
 		t.Fatalf("nil dec key: %v", err)
 	}
 	strong, _ := rsa.GenerateKey(rand.Reader, 2048)
-	if _, err := SignWithPKCS1v15([]byte("m"), strong, crypto.Hash(0)); !errors.Is(err, ErrHashUnavailable) {
+	if _, err := SignWithPKCS1v15([]byte("m"), strong, crypto.Hash(0)); !errors.Is(err, ErrWeakHash) {
 		t.Fatalf("hash(0) must not panic: %v", err)
 	}
 	weak, err := rsa.GenerateKey(rand.Reader, 1024)
