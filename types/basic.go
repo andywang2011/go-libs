@@ -1,16 +1,11 @@
 // Package types provides small generic helpers: ordered Min/Max, slice and map utilities, and Set.
 package types
 
-/*
-Go 1.21 stdlib cmp defines the Ordered constraint; this package mirrors it for pre-1.21 builds.
-*/
+import "cmp"
 
-// Ordered is the set of types that support the < and > operators.
-type Ordered interface {
-	~int | ~int8 | ~int16 | ~int32 | ~int64 |
-		~uint | ~uint8 | ~uint16 | ~uint32 | ~uint64 | ~uintptr |
-		~float32 | ~float64 | ~string
-}
+// Ordered is the set of types that support the < and > operators. It is an
+// alias of cmp.Ordered, so both spellings are interchangeable.
+type Ordered = cmp.Ordered
 
 // Max returns the largest of item and items. It mirrors the built-in max.
 func Max[T Ordered](item T, items ...T) T {

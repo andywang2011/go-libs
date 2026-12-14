@@ -219,12 +219,36 @@ func (g *Group) queueCap() int {
 
 // worker runs first, then drains the queue; it exits when the queue is empty,
 // so an idle pool holds no goroutines.
+//
+// A callback that calls runtime.Goexit (for example t.FailNow) ends this
+// goroutine early; the deferred hand-over then starts a replacement worker if
+// work is still queued, so Wait cannot hang on stranded entries.
 func (g *Group) worker(first func(ctx context.Context) error) {
+	finished := false
+	defer func() {
+		if finished {
+			return
+		}
+		g.mu.Lock()
+		g.running--
+		if len(g.queue) > 0 && g.running < g.limit {
+			f := g.queue[0]
+			g.queue[0] = nil
+			g.queue = g.queue[1:]
+			g.running++
+			g.notFull.Signal()
+			go g.worker(f)
+		} else if g.notFull != nil {
+			g.notFull.Signal()
+		}
+		g.mu.Unlock()
+	}()
 	g.do(first)
 	for {
 		g.mu.Lock()
 		if len(g.queue) == 0 {
 			g.running--
+			finished = true
 			g.mu.Unlock()
 			return
 		}

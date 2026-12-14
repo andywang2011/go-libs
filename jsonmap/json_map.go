@@ -4,7 +4,6 @@ package jsonmap
 import (
 	"database/sql/driver"
 	"encoding/json"
-	"errors"
 	"fmt"
 )
 
@@ -24,17 +23,17 @@ func (m JSONMap) Value() (driver.Value, error) {
 func (m *JSONMap) Scan(val interface{}) error {
 	var ba []byte
 	switch v := val.(type) {
+	case nil: // NULL column
+		*m = nil
+		return nil
 	case []byte:
 		ba = v
 	case string:
 		ba = []byte(v)
 	default:
-		return errors.New(fmt.Sprint("Failed to unmarshal JSONB value:", val))
+		return fmt.Errorf("jsonmap: cannot scan %T", val)
 	}
-	t := map[string]interface{}{}
-	err := json.Unmarshal(ba, &t)
-	*m = t
-	return err
+	return m.UnmarshalJSON(ba)
 }
 
 // MarshalJSON implements json.Marshaler.
@@ -48,10 +47,12 @@ func (m JSONMap) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements json.Unmarshaler.
 func (m *JSONMap) UnmarshalJSON(b []byte) error {
-	t := map[string]interface{}{}
-	err := json.Unmarshal(b, &t)
-	*m = t
-	return err
+	var t map[string]interface{}
+	if err := json.Unmarshal(b, &t); err != nil {
+		return err // leave *m unchanged
+	}
+	*m = t // JSON null gives a nil map
+	return nil
 }
 
 // GormDataType makes GORM migrations use the database's JSON column type without

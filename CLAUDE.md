@@ -20,7 +20,7 @@ go doc ./hash   # 按子包查
 | 子包 | 能力 | 红线 |
 |---|---|---|
 | `hash` | SHA-256 / HMAC-SHA256 | 禁加 MD5/SHA1 对外 API（完整性用途） |
-| `cryptox` | 仅遗留 AES-CBC 与 RSA；新代码用 go-crypto | 禁 ECB/DES/3DES/CBC-key-as-IV 新公开 API |
+| `cryptox/rsax` | 仅遗留 RSA 辅助（解析 PEM/base64、PKCS1v15/PSS、OAEP 分块）；新代码用 go-crypto | 签名/加密拒绝 <2048 位；禁 ECB/DES/CBC |
 | `errgroup` | errgroup + panic 恢复 + 可选 worker 池（源自 x/sync，BSD-3） | 单次使用；保留 errgroup/LICENSE |
 | `random` | CSPRNG token / UUID | 必须 `crypto/rand`；返回 error（不 panic） |
 | `timex` | JSON 友好时间类型 | 序列化格式是契约 |

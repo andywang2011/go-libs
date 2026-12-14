@@ -3,6 +3,27 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- `jsonmap.JSONMap.Scan` and `timex.JSONTime.Scan` return an empty value for a NULL column instead of an error; reading any nullable column failed before.
+- `JSONMap.UnmarshalJSON` / `JSONTime.UnmarshalJSON` treat JSON `null` as the `encoding/json` convention (nil map / no-op) and leave the value unchanged on a parse error instead of overwriting it.
+- `types.Set`: the zero value is usable; `Add` on `var s types.Set[T]` panicked.
+- `errgroup`: a pooled callback that calls `runtime.Goexit` (for example `t.FailNow`) stranded the queued callbacks and `Wait` hung. A replacement worker is now started.
+- `rsax`: no more panics for nil keys or an unlinked `crypto.Hash`; PEM block types must match the function (a PKCS#1 block given to the PKCS#8 parser is a clear error); base64 keys with line breaks parse.
+
+### Security
+
+- `rsax.Sign*` and `rsax.EncryptWithOAEP` reject RSA keys shorter than `MinKeyBits` (2048) with `ErrWeakKey`. Verification and decryption still accept shorter keys. **Behaviour change.**
+
+### Added
+
+- `hash.HMACSHA256Equal` (constant-time tag check); `rsax.ErrInvalidKey`, `ErrWeakKey`, `ErrHashUnavailable`, `MinKeyBits`.
+
+### Changed
+
+- `types.Ordered` is now an alias of `cmp.Ordered` (identical constraint).
+- `rsax` split into `keys.go`, `sign.go`, `oaep.go`; error messages of the parsers are now prefixed `rsax:`.
+
 ## [0.4.1] - 2026-12-12
 
 ### Deprecated

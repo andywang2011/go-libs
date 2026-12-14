@@ -27,9 +27,15 @@ func (t JSONTime) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements json.Unmarshaler; the value is parsed as UTC.
 func (t *JSONTime) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" { // encoding/json convention: null is a no-op
+		return nil
+	}
 	now, err := time.ParseInLocation(`"`+DateTimeLayout+`"`, string(data), time.UTC)
+	if err != nil {
+		return err // leave *t unchanged
+	}
 	*t = JSONTime(now)
-	return err
+	return nil
 }
 
 // String formats the time with DateTimeLayout in UTC.
@@ -42,9 +48,12 @@ func (t JSONTime) Value() (driver.Value, error) {
 	return time.Time(t), nil
 }
 
-// Scan implements sql.Scanner for time.Time column values.
+// Scan implements sql.Scanner for time.Time column values. A NULL column
+// yields the zero time instead of an error.
 func (t *JSONTime) Scan(v interface{}) error {
 	switch vt := v.(type) {
+	case nil:
+		*t = JSONTime{}
 	case time.Time:
 		*t = JSONTime(vt)
 	default:

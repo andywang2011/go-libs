@@ -1,6 +1,6 @@
 package types
 
-// Set is a simple, non-concurrent-safe set.
+// Set is a simple, non-concurrent-safe set. The zero value is an empty set ready to use.
 type Set[T comparable] struct {
 	m map[T]struct{}
 }
@@ -16,6 +16,9 @@ func NewSet[T comparable](items []T) *Set[T] {
 
 // Add inserts an element.
 func (s *Set[T]) Add(v T) {
+	if s.m == nil { // the zero Set is usable
+		s.m = make(map[T]struct{})
+	}
 	s.m[v] = struct{}{}
 }
 
