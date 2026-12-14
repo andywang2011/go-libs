@@ -3,6 +3,8 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-14
+
 ### Added
 
 - `lifecycle` (from go-app-kit): `Serve` drains servers then closes dependencies with separate budgets; `Application` closer registry; `CloseBounded`.
