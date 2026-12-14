@@ -3,6 +3,12 @@
 
 ## [Unreleased]
 
+### Added
+
+- `lifecycle` (from go-app-kit): `Serve` drains servers then closes dependencies with separate budgets; `Application` closer registry; `CloseBounded`.
+- `archtest` (from go-app-kit): import layering rules for a module's tests.
+- `ratelimit` (core of go-app-kit's rate-limit middleware, now framework-agnostic): `Bucket`, `Keyed` (per-key buckets, bounded memory), `Window` fixed-window limiter over a `Counter`, `NewScriptCounter` / `IncrWindowScript` for Redis.
+
 ### Security
 
 - `rsax`: signing and verification accept only SHA-256, SHA-384, SHA-512, SHA-512/256 and SHA-3 (`ErrWeakHash` for MD5, SHA-1, SHA-224, none). **Behaviour change** for callers that passed `crypto.SHA1`.

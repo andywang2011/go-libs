@@ -25,6 +25,9 @@ fmt.Println(digest)
 - `jsonmap` — JSON map column type (database/sql; usable with GORM)
 - `reflectx` — struct-to-map reflection (honours `json:"name,omitempty"`)
 - `hash` — SHA-256 and HMAC-SHA256
+- `lifecycle` — graceful shutdown: drain servers, then close dependencies within separate deadlines
+- `archtest` — import layering rules checked from a module's tests
+- `ratelimit` — token bucket, per-key buckets with bounded memory, fixed window shared through Redis
 
 ## License
 
