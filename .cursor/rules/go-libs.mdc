@@ -6,7 +6,7 @@ globs:
 
 # go-libs
 
-Source of truth: [CLAUDE.md](../../CLAUDE.md). General standard: `docs/GO_LIBS.md`.
+Source of truth: [CLAUDE.md](../../CLAUDE.md). Contributor rules: [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 - Subpackages: `hash`, `cryptox/rsax`, `errgroup`, `random`, `timex`, `types`, `jsonmap`, `reflectx`, `lifecycle`, `archtest`, `ratelimit`. Pure functions, stateless, no network clients.
 - Crypto red lines: a new API may use only AES-GCM, `crypto/rand`, SHA-256 or better, and OpenPGP signature verification. Forbidden primitives (ECB, DES, CBC-with-key-as-IV, MD5 for integrity, `math/rand`) must not be exported.
