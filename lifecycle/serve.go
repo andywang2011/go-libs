@@ -184,6 +184,7 @@ type CloseTimeoutError struct {
 	Err  error
 }
 
+// Error names the closer that missed the deadline and the underlying error.
 func (e *CloseTimeoutError) Error() string { return "close " + e.Name + ": " + e.Err.Error() }
 
 // Unwrap lets errors.Is(err, context.DeadlineExceeded) work.

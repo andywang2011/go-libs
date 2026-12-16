@@ -59,6 +59,7 @@ type Violation struct {
 	Rule string
 }
 
+// String renders the violation as `<file> imports "<path>": <rule>`.
 func (v Violation) String() string {
 	return fmt.Sprintf("%s imports %q: %s", v.File, v.Imp, v.Rule)
 }

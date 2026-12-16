@@ -19,6 +19,7 @@ type PanicError struct {
 	stack []byte
 }
 
+// Error reports the recovered panic value. The stack is left out; use Stack for it.
 func (e *PanicError) Error() string {
 	return fmt.Sprintf("errgroup: panic recovered: %v", e.Value)
 }
