@@ -1,47 +1,50 @@
-# go-libs AI 开发上下文
+# go-libs AI development context
 
-> 单一事实源（中文）。`AGENTS.md` 是指向本文件的符号链接。
-> 下列文件在上游 monorepo 里，不随本仓库发布：仓库总规则（monorepo 根 `AGENTS.md`）、建库/发布规范（`docs/GO_LIBS.md`）、职责索引（`GO_MODULES.md`）。
+> Single source of truth. `AGENTS.md` is a symlink to this file.
+> These files live in the upstream monorepo and are not published with this
+> repository: the repository-wide rules (monorepo root `AGENTS.md`), the library
+> authoring and release standard (`docs/GO_LIBS.md`), and the module index
+> (`GO_MODULES.md`).
 
-## 定位
+## Scope
 
-- 独立 module `github.com/andywang2011/go-libs`：**跨库小工具集合**（纯函数，无网络客户端）。
-- 不依赖其他 go-*；消费方：go-app-kit 及全部 demo-*。
+- Standalone module `github.com/andywang2011/go-libs`: **a collection of small cross-library utilities** — pure functions, no network clients.
+- Depends on no other go-*. Consumers: go-app-kit and every demo-*.
 
 ## Commands
 
 ```bash
 go build ./... && go test ./...
-go doc ./hash   # 按子包查
+go doc ./hash   # query per subpackage
 ```
 
-## 子包地图
+## Subpackage map
 
-| 子包 | 能力 | 红线 |
+| Subpackage | Capability | Red line |
 |---|---|---|
-| `hash` | SHA-256 / HMAC-SHA256 | 禁加 MD5/SHA1 对外 API（完整性用途） |
-| `cryptox/rsax` | 仅遗留 RSA 辅助（解析 PEM/base64、PKCS1v15/PSS、OAEP 分块）；新代码用 go-crypto | 签名/加密拒绝 <2048 位；禁 ECB/DES/CBC |
-| `errgroup` | errgroup + panic 恢复 + 可选 worker 池（源自 x/sync，BSD-3） | 单次使用；保留 errgroup/LICENSE |
-| `random` | CSPRNG token / UUID | 必须 `crypto/rand`；返回 error（不 panic） |
-| `timex` | JSON 友好时间类型 | 序列化格式是契约 |
-| `types` / `jsonmap` / `reflectx` | 集合 / map / 反射辅助 | 纯函数，无状态 |
-| `lifecycle` | 多 server 优雅退出、closer 注册（LIFO、`errors.Join`）、`CloseBounded` | 信号 / Exit 可注入；不 `log.Fatal` |
-| `archtest` | 测试用的包导入分层规则检查（`DefaultServiceRules` 为可选预设） | 只读源码，不执行 |
-| `ratelimit` | `Bucket` / `Keyed`（进程内，内存有上限）/ `Window`（经 `Counter` 共享的固定窗口，Redis 用 `NewScriptCounter`） | 与 HTTP 框架无关；store 出错原样返回，由调用方决定放行或拒绝 |
+| `hash` | SHA-256 / HMAC-SHA256 | Never add an MD5 or SHA-1 public API for integrity use |
+| `cryptox/rsax` | Legacy RSA helpers only (PEM/base64 parsing, PKCS1v15/PSS, chunked OAEP); new code uses go-crypto | Signing and encryption refuse keys under 2048 bits; ECB, DES and CBC are forbidden |
+| `errgroup` | errgroup with panic recovery and an optional worker pool (derived from x/sync, BSD-3) | Single use; keep `errgroup/LICENSE` |
+| `random` | CSPRNG tokens and UUIDs | Must use `crypto/rand`; returns an error rather than panicking |
+| `timex` | JSON-friendly time types | The serialisation format is a contract |
+| `types` / `jsonmap` / `reflectx` | Collection, map and reflection helpers | Pure functions, stateless |
+| `lifecycle` | Graceful shutdown for several servers, closer registration (LIFO, `errors.Join`), `CloseBounded` | Signals and Exit are injectable; never `log.Fatal` |
+| `archtest` | Package-import layering checks for use in tests (`DefaultServiceRules` is an optional preset) | Reads source only, never executes it |
+| `ratelimit` | `Bucket`, `Keyed` (in-process, bounded memory), `Window` (fixed window shared through a `Counter`; use `NewScriptCounter` for Redis) | Independent of any HTTP framework; a store error is returned as is, and the caller decides to allow or deny |
 
-## 设计约束（doc.go 为事实源）
+## Design constraints (doc.go is the source of truth)
 
-- 小而与框架无关的工具；**不放网络客户端**（那是各 SDK 库职责），不依赖 gin 等 HTTP 框架；只用标准库。
-- 密钥/token 生成一律 CSPRNG；错误返回 `error`。
-- 多子包库：README 只列子包一行链接，API 写各子包 doc.go。
+- Small, framework-agnostic utilities. **No network clients** — that is each SDK library's job. No dependency on gin or any other HTTP framework. Standard library only.
+- Key and token generation always uses a CSPRNG; errors are returned as `error`.
+- Multi-package library: the README lists each subpackage as a one-line link, and the API documentation lives in each subpackage's `doc.go`.
 
-## 改库规则
+## Rules for changing this library
 
-- 已导出函数签名/行为变更 = 破坏性 → CHANGELOG + major（demo 全量依赖）。
-- 新增加密原语须符合 Secure defaults（AES-GCM / crypto/rand / SHA-256+）；为第三方协议兼容保留的禁用原语必须**不导出**。
-- 行为变更 → CHANGELOG + 提醒人打 tag；不碰应用侧 go.mod、不加 replace。
-- 测试：每子包表驱动 + 边界；`doc_test.go` 保持可运行。
+- A change to an exported function's signature or behaviour is breaking → CHANGELOG plus a major version (every demo-* depends on this library).
+- A new cryptographic primitive must meet the secure defaults (AES-GCM, `crypto/rand`, SHA-256 or better). A forbidden primitive kept for third-party protocol compatibility must stay **unexported**.
+- A behaviour change → CHANGELOG, then ask the maintainer to tag. Do not touch the application side's `go.mod` and do not add a `replace`.
+- Tests: table-driven per subpackage, plus edges. Keep `doc_test.go` runnable.
 
-## 文档索引
+## Document index
 
 [doc.go](doc.go) · [README.md](README.md) · [CHANGELOG.md](CHANGELOG.md) · `docs/GO_LIBS.md`

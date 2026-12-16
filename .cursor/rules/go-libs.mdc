@@ -1,14 +1,14 @@
 ---
-description: go-libs 工具集合修改约定（纯函数、加密红线）
+description: Conventions for changing the go-libs toolkit (pure functions, crypto red lines)
 globs:
   - "**/*"
 ---
 
 # go-libs
 
-事实源 [CLAUDE.md](../../CLAUDE.md)；通用规范 `docs/GO_LIBS.md`。
+Source of truth: [CLAUDE.md](../../CLAUDE.md). General standard: `docs/GO_LIBS.md`.
 
-- 子包：hash / encrypt / cryptox / random / timex / types / jsonmap / reflectx；纯函数无状态，不放网络客户端。
-- 加密红线：新 API 仅 AES-GCM、crypto/rand、SHA-256+、OpenPGP 签名校验；禁用原语（ECB/DES/CBC-key-as-IV/MD5 完整性/math/rand）不得导出。
-- 导出签名/行为变更 = 破坏性 → CHANGELOG + major；timex 序列化格式是契约。
-- 多子包库：API 写各子包 doc.go；提醒打 tag；不碰应用侧 go.mod。
+- Subpackages: `hash`, `cryptox/rsax`, `errgroup`, `random`, `timex`, `types`, `jsonmap`, `reflectx`, `lifecycle`, `archtest`, `ratelimit`. Pure functions, stateless, no network clients.
+- Crypto red lines: a new API may use only AES-GCM, `crypto/rand`, SHA-256 or better, and OpenPGP signature verification. Forbidden primitives (ECB, DES, CBC-with-key-as-IV, MD5 for integrity, `math/rand`) must not be exported.
+- A change to an exported signature or behaviour is breaking → CHANGELOG plus a major version. The `timex` serialisation format is a contract.
+- Multi-package library: the API documentation lives in each subpackage's `doc.go`. Ask the maintainer to tag; do not touch the application side's `go.mod`.
